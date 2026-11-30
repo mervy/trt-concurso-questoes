@@ -533,7 +533,7 @@ function filt(){
 /* começa na primeira questão ainda não respondida, para não reabrir sempre nas já feitas */
 function firstNew(){const k=T.ids.findIndex(id=>!(S.pr[id]&&S.pr[id].n));return k<0?0:k;}
 function quick(st){T.f={d:'all',st,q:'',ord:st==='due'||st==='wrong'?'smart':'seq'};T.ids=filt();T.i=firstNew();reset();go('train');}
-function reset(){T.sel=null;T.shown=false;T.reveal=false;}
+function reset(){T.sel=null;T.shown=false;T.reveal=false;T.order=[];}
 function startTrain(){T.ids=filt();T.i=firstNew();reset();renderTrain();}
 function renderTrain(){
   const opts=Object.keys(DISC).map(k=>'<option value="'+k+'" '+(T.f.d===k?'selected':'')+'>'+esc(DISC[k].n)+'</option>').join('');
@@ -555,7 +555,8 @@ function paintCard(){
   if(!T.ids.length){box.innerHTML='<div class="glass p-5 text-center muted">Nenhuma questão nesse filtro. <button class="btn btn-soft btn-sm ms-2" onclick="quick(\'all\')">Ver todas</button></div>';return;}
   T.i=Math.max(0,Math.min(T.i,T.ids.length-1));
   const q=QBY[T.ids[T.i]], p=P(q.i);
-  T.order=(S.set.shuffle&&!T.shown)?shuffle([0,1,2,3,4]):(T.order.length?T.order:[0,1,2,3,4]);
+  // sorteia só ao abrir a questão (next/prev/etc. zeram T.order); repinturas mantêm a mesma ordem
+  if(T.order.length!==5)T.order=S.set.shuffle?shuffle([0,1,2,3,4]):[0,1,2,3,4];
   const done=T.shown||T.reveal;
   const alts=T.order.map((oi,pos)=>{
     let cls='alt';
