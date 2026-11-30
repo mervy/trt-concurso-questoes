@@ -27,7 +27,7 @@ O visual usa Bootstrap e Bootstrap Icons via CDN, então é preciso estar conect
 - Depois de responder, aparecem o **gabarito comentado** e, nas questões de Direito, Português e Raciocínio Lógico, a **Dica de prova**.
 - Filtros por disciplina e por situação, e busca por texto, artigo ou tema.
 - **Revisão inteligente** (repetição espaçada): cada questão fica numa "caixa" de 0 a 4. Quem acerta sobe de caixa e vê a questão de novo em 1, 3, 7 ou 15 dias; quem erra volta para a caixa 0.
-- Opção de embaralhar as alternativas e de marcar questões para revisão.
+- Alternativas embaralhadas a cada exibição (ligado por padrão, pode ser desligado) e marcação de questões para revisão. No banco, o gabarito está distribuído por igual entre A e E.
 
 ### Simulado
 - **Simulado do cargo**: 30 questões de Conhecimentos Gerais e 30 de Específicos, com cronômetro de 4 horas, como no edital.
